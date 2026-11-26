@@ -1,7 +1,7 @@
-# macOS dotfiles
+# Dotfiles
 
 Active configuration captured from my Apple Silicon Mac and Workhorse on 2026-10-31.
-The app configurations are copied unchanged. The Git template keeps identity
+The Windows setup is under Windows (Legion). The Git template keeps identity
 and signing-key fields blank, as in the original repository.
 
 ## Files
@@ -160,3 +160,50 @@ configuration also includes the locally generated OrbStack configuration.
 This is a selected configuration snapshot, not a complete home-directory backup.
 Credentials, SSH keys, known_hosts, agent auth/session data, system VPN state,
 logs, caches, installed binaries and old backup copies are excluded.
+
+## Windows (Legion)
+
+Use native PowerShell 7 and WezTerm. The Reference palettes follow the Windows
+app appearance and share the colors used by Ghostty. The `workhorse` PowerShell
+command and the WezTerm launch menu connect to tmux session `working`.
+
+Install with [Scoop](https://scoop.sh/). Git can come from Scoop or an existing
+Git for Windows installation. Install Tailscale with WinGet for its Windows service.
+
+```powershell
+scoop install git
+scoop bucket add extras
+scoop bucket add nerd-fonts
+scoop install pwsh gh wezterm neovim ripgrep fd helix
+scoop install nerd-fonts/ComicShannsMono-NF
+winget install --exact --id Tailscale.Tailscale
+```
+
+From this repository in PowerShell 7, back up any existing destination files,
+then copy the Windows configs.
+
+```powershell
+New-Item -ItemType Directory -Force (Split-Path $PROFILE), "$HOME/.ssh", "$env:APPDATA/helix" | Out-Null
+Copy-Item windows/Microsoft.PowerShell_profile.ps1 $PROFILE
+Copy-Item windows/ssh.config "$HOME/.ssh/config"
+Copy-Item wezterm/wezterm.lua "$HOME/.wezterm.lua"
+Copy-Item config/helix/config.toml "$env:APPDATA/helix/config.toml"
+Copy-Item -Recurse nvim (Join-Path $env:LOCALAPPDATA 'nvim')
+git config --global --add include.path ((Resolve-Path windows/gitconfig).Path.Replace('\', '/'))
+git config --global user.name '<your name>'
+git config --global user.email '<your email>'
+```
+
+Run `nvim` to bootstrap its plugins. Use `:Lazy restore` for the locked versions.
+Windows installs language servers on demand through `:Mason`. The Git include
+uses unsigned commits until a local signing key is configured.
+
+Sign in to Tailscale and make sure MagicDNS resolves `workhorse`. Use
+`ssh workhorse` for a plain SSH shell, or `workhorse` to attach to tmux. If
+Workhorse requires an OpenSSH key, create a device-specific key and authorize
+its public half on Workhorse. The SSH config expects the private key at
+`~/.ssh/id_ed25519_workhorse`. Account credentials and keys stay local.
+
+Use Tailscale's exit-node menu to select a Mullvad server if the tailnet has
+the Mullvad add-on. Workhorse is reachable over the tailnet with or without
+an exit node.

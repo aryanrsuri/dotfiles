@@ -1,6 +1,8 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
+local is_windows = vim.fn.has("win32") == 1
+
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
   local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", "https://github.com/folke/lazy.nvim.git", lazypath })
@@ -66,9 +68,11 @@ require("lazy").setup({
             client.server_capabilities.semanticTokensProvider = nil
           end,
         })
-        vim.lsp.enable("pyright") -- Installed with pnpm.
+        if not is_windows or vim.fn.executable("pyright-langserver") == 1 then
+          vim.lsp.enable("pyright") -- Installed with pnpm.
+        end
         require("mason-lspconfig").setup({
-          ensure_installed = {
+          ensure_installed = is_windows and {} or {
             "clangd",
             "gopls",
             "rust_analyzer",
@@ -203,6 +207,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- nb: Markdown notebook links and Telescope navigation.
-vim.opt.rtp:prepend(vim.fn.expand("~/programming/nb"))
-require("nb").setup()
+-- macOS notebook integration.
+if not is_windows then
+  vim.opt.rtp:prepend(vim.fn.expand("~/programming/nb"))
+  require("nb").setup()
+end

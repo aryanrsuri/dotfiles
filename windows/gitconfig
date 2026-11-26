@@ -1,0 +1,10 @@
+[include]
+    path = ../.gitconfig
+[core]
+    editor = nvim
+[commit]
+    gpgsign = false
+[tag]
+    gpgSign = false
+[alias]
+    cm = commit -s -v
