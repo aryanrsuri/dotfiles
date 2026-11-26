@@ -147,8 +147,8 @@ require("lazy").setup({
   checker = { enabled = false },
 })
 
--- Shared ANSI colors stay consistent when tmux clients inherit stale app variables.
-vim.o.termguicolors = false
+-- Keep the Windows theme tied to the WezTerm palette and use exact RGB on Mac.
+vim.o.termguicolors = not is_windows
 vim.o.number = true
 vim.o.relativenumber = false
 vim.o.numberwidth = 3
@@ -207,8 +207,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- macOS notebook integration.
-if not is_windows then
-  vim.opt.rtp:prepend(vim.fn.expand("~/programming/nb"))
+-- nb: Markdown notebook links and Telescope navigation.
+local nb_path = vim.fn.expand("~/programming/nb")
+if not is_windows and vim.fn.isdirectory(nb_path .. "/lua") == 1 then
+  vim.opt.rtp:prepend(nb_path)
   require("nb").setup()
 end

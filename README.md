@@ -28,9 +28,10 @@ ComicShanns Nerd Font. The captured nvim-lspconfig requires Neovim 0.11.3+;
 the configuration uses `vim.lsp.config`.
 The shell configuration uses Apple Silicon Homebrew paths under `/opt/homebrew`.
 
-Neovim unconditionally loads my [nb](https://github.com/aryanrsuri/nb) plugin
-from `~/programming/nb`. Clone that repository to this exact path before starting
-Neovim. Build its CLI into the directory already on the shell's `PATH`:
+The Mac Neovim config loads my [nb](https://github.com/aryanrsuri/nb) plugin
+when its checkout is present at `~/programming/nb`. To enable notebook
+navigation, clone it there and build its CLI into the directory already on the
+shell's `PATH`:
 
 ```sh
 mkdir -p "$HOME/programming"
