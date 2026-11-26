@@ -101,7 +101,7 @@ fi
 if [ -t 1 ]; then
     fastfetch
 fi
-# VPN status table: mesh peer, exit-node path, and actual Mullvad egress.
+# VPN status table: named mesh peers, exit-node path, and actual Mullvad egress.
 vpnstatus() {
     local vpn_mullvad vpn_tail
     vpn_mullvad=$(curl --noproxy '*' --connect-timeout 3 --max-time 6 -fsS \
@@ -117,17 +117,29 @@ vpnstatus() {
             elif (.CurAddr // "") != "" then "Direct"
             elif (.PeerRelay // "") != "" or (.Relay // "") != "" then "Relayed"
             else "Unknown" end;
+        def peer($name):
+            [.Peer[]? | select((.DNSName // "" | split(".")[0]) == $name)][0];
         [.Peer[]? | select(.ExitNode == true)][0] as $exit |
-        [.Peer[]? | select((.DNSName // "" | split(".")[0]) | . == "workhorse" or . == "aryans-macbook-pro")][0] as $peer |
-        "Tailscale\t\(if .BackendState == "Running" then "Connected" else (.BackendState // "Unknown") end)\nPeer\t\($peer | connection)\nExit node\t\(if $exit != null then ($exit.HostName + " (" + ($exit | connection) + ")") else "None" end)"
-    ' 2>/dev/null) || vpn_tail=$(printf 'Tailscale\tUnavailable\nPeer\tUnknown\nExit node\tUnknown')
+        "Tailscale\t\(if .BackendState == "Running" then "Connected" else (.BackendState // "Unknown") end)",
+        "MacBook Pro\t\(peer("aryans-macbook-pro") | connection)",
+        "Legion\t\(peer("ars-legion") | connection)",
+        "Exit node\t\(if $exit != null then ($exit.HostName + " (" + ($exit | connection) + ")") else "None" end)"
+    ' 2>/dev/null) || vpn_tail=$(printf 'Tailscale\tUnavailable\nMacBook Pro\tUnknown\nLegion\tUnknown\nExit node\tUnknown')
     printf '%s\nMullvad\t%s\n' "$vpn_tail" "$vpn_mullvad" | awk -F '\t' '
-        { label[NR] = $1; value[NR] = $2; if (length($2) > width) width = length($2) }
+        {
+            label[NR] = $1
+            value[NR] = $2
+            if (length($1) > label_width) label_width = length($1)
+            if (length($2) > value_width) value_width = length($2)
+        }
         END {
-            border = sprintf("%*s", width + 2, ""); gsub(/ /, "-", border)
-            border = "+-----------+" border "+"
+            left = sprintf("%*s", label_width + 2, "")
+            right = sprintf("%*s", value_width + 2, "")
+            gsub(/ /, "-", left)
+            gsub(/ /, "-", right)
+            border = "+" left "+" right "+"
             print border
-            for (i = 1; i <= NR; i++) printf "| %-9s | %-*s |\n", label[i], width, value[i]
+            for (i = 1; i <= NR; i++) printf "| %-*s | %-*s |\n", label_width, label[i], value_width, value[i]
             print border
         }'
 }
