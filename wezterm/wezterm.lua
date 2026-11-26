@@ -45,6 +45,7 @@ if is_windows then
   local local_app_data = os.getenv("LOCALAPPDATA")
   if local_app_data then
     config.font_dirs = { local_app_data .. "/Microsoft/Windows/Fonts" }
+    config.font_locator = "ConfigDirsOnly"
   end
   config.win32_system_backdrop = "Acrylic"
   config.default_prog = { "pwsh.exe", "-NoLogo" }
