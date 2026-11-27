@@ -42,11 +42,10 @@ config.text_background_opacity = 0.80
 config.hide_tab_bar_if_only_one_tab = true
 
 if is_windows then
-  local local_app_data = os.getenv("LOCALAPPDATA")
-  if local_app_data then
-    config.font_dirs = { local_app_data .. "/Microsoft/Windows/Fonts" }
-    config.font_locator = "ConfigDirsOnly"
-  end
+  -- Load the Scoop package files directly so Windows font registration is optional.
+  local scoop_root = os.getenv("SCOOP") or wezterm.home_dir .. "/scoop"
+  config.font_dirs = { scoop_root .. "/apps/ComicShannsMono-NF/current" }
+  config.font_locator = "ConfigDirsOnly"
   config.win32_system_backdrop = "Acrylic"
   config.default_prog = { "pwsh.exe", "-NoLogo" }
   config.launch_menu = {
