@@ -1,0 +1,238 @@
+# Windows bindings corresponding to .aerospace.toml.
+general:
+  focus_follows_cursor: false
+  cursor_jump:
+    enabled: true
+    trigger: monitor_focus
+  hide_method: cloak
+
+gaps:
+  inner_gap: '10px'
+  outer_gap:
+    top: '16px'
+    right: '16px'
+    bottom: '16px'
+    left: '16px'
+
+window_behavior:
+  initial_state: tiling
+
+workspaces:
+  - { name: '1', keep_alive: true, bind_to_monitor: 0 }
+  - { name: '2', keep_alive: true, bind_to_monitor: 0 }
+  - { name: '3', keep_alive: true, bind_to_monitor: 0 }
+  - { name: '4', keep_alive: true, bind_to_monitor: 0 }
+  - { name: '5', keep_alive: true, bind_to_monitor: 0 }
+  - { name: '6', keep_alive: true, bind_to_monitor: 1 }
+  - { name: '7', keep_alive: true, bind_to_monitor: 1 }
+  - { name: '8', keep_alive: true, bind_to_monitor: 1 }
+  - { name: '9', keep_alive: true, bind_to_monitor: 1 }
+  - { name: '10', keep_alive: true, bind_to_monitor: 1 }
+  - { name: 'A', keep_alive: true }
+  - { name: 'B', keep_alive: true }
+  - { name: 'C', keep_alive: true }
+  - { name: 'D', keep_alive: true }
+  - { name: 'E', keep_alive: true }
+  - { name: 'F', keep_alive: true }
+  - { name: 'G', keep_alive: true }
+  - { name: 'I', keep_alive: true }
+  - { name: 'M', keep_alive: true }
+  - { name: 'N', keep_alive: true }
+  - { name: 'O', keep_alive: true }
+  - { name: 'P', keep_alive: true }
+  - { name: 'Q', keep_alive: true }
+  - { name: 'R', keep_alive: true }
+  - { name: 'S', keep_alive: true }
+  - { name: 'T', keep_alive: true }
+  - { name: 'U', keep_alive: true }
+  - { name: 'V', keep_alive: true }
+  - { name: 'W', keep_alive: true }
+  - { name: 'X', keep_alive: true }
+  - { name: 'Y', keep_alive: true }
+  - { name: 'Z', keep_alive: true }
+
+binding_modes:
+  - name: service
+    keybindings:
+      - bindings: ['escape']
+        commands: ['wm-disable-binding-mode --name service', 'wm-reload-config']
+      - bindings: ['r']
+        commands:
+          - 'wm-disable-binding-mode --name service'
+          - 'shell-exec --hide-window pwsh.exe -NoProfile -NonInteractive -File "%USERPROFILE%\.glzr\glazewm\actions.ps1" ResetLayout'
+      - bindings: ['f']
+        commands: ['toggle-floating', 'wm-disable-binding-mode --name service']
+      - bindings: ['backspace']
+        commands:
+          - 'wm-disable-binding-mode --name service'
+          - 'shell-exec --hide-window pwsh.exe -NoProfile -NonInteractive -File "%USERPROFILE%\.glzr\glazewm\actions.ps1" CloseOthers'
+      # GlazeWM uses directional moves to place windows into neighboring splits.
+      - bindings: ['alt+shift+h']
+        commands: ['move --direction left', 'wm-disable-binding-mode --name service']
+      - bindings: ['alt+shift+j']
+        commands: ['move --direction down', 'wm-disable-binding-mode --name service']
+      - bindings: ['alt+shift+k']
+        commands: ['move --direction up', 'wm-disable-binding-mode --name service']
+      - bindings: ['alt+shift+l']
+        commands: ['move --direction right', 'wm-disable-binding-mode --name service']
+
+keybindings:
+  - bindings: ['alt+oem_question']
+    commands: ['toggle-tiling-direction']
+  # Maximize the focused tile on the accordion chord.
+  - bindings: ['alt+oem_comma']
+    commands: ['toggle-fullscreen --maximized']
+  - bindings: ['alt+h']
+    commands: ['focus --direction left']
+  - bindings: ['alt+j']
+    commands: ['focus --direction down']
+  - bindings: ['alt+k']
+    commands: ['focus --direction up']
+  - bindings: ['alt+l']
+    commands: ['focus --direction right']
+  - bindings: ['alt+shift+h']
+    commands: ['move --direction left']
+  - bindings: ['alt+shift+j']
+    commands: ['move --direction down']
+  - bindings: ['alt+shift+k']
+    commands: ['move --direction up']
+  - bindings: ['alt+shift+l']
+    commands: ['move --direction right']
+  - bindings: ['alt+oem_minus']
+    commands: ['resize --width -50px --height -50px']
+  - bindings: ['alt+oem_plus']
+    commands: ['resize --width +50px --height +50px']
+  - bindings: ['alt+tab']
+    commands: ['focus --recent-workspace']
+  - bindings: ['alt+shift+tab']
+    commands: ['shell-exec --hide-window pwsh.exe -NoProfile -NonInteractive -File "%USERPROFILE%\.glzr\glazewm\actions.ps1" MoveWorkspaceNext']
+  - bindings: ['alt+shift+oem_semicolon']
+    commands: ['wm-enable-binding-mode --name service']
+  - bindings: ['alt+1']
+    commands: ['focus --workspace 1']
+  - bindings: ['alt+shift+1']
+    commands: ['move --workspace 1']
+  - bindings: ['alt+2']
+    commands: ['focus --workspace 2']
+  - bindings: ['alt+shift+2']
+    commands: ['move --workspace 2']
+  - bindings: ['alt+3']
+    commands: ['focus --workspace 3']
+  - bindings: ['alt+shift+3']
+    commands: ['move --workspace 3']
+  - bindings: ['alt+4']
+    commands: ['focus --workspace 4']
+  - bindings: ['alt+shift+4']
+    commands: ['move --workspace 4']
+  - bindings: ['alt+5']
+    commands: ['focus --workspace 5']
+  - bindings: ['alt+shift+5']
+    commands: ['move --workspace 5']
+  - bindings: ['alt+6']
+    commands: ['focus --workspace 6']
+  - bindings: ['alt+shift+6']
+    commands: ['move --workspace 6']
+  - bindings: ['alt+7']
+    commands: ['focus --workspace 7']
+  - bindings: ['alt+shift+7']
+    commands: ['move --workspace 7']
+  - bindings: ['alt+8']
+    commands: ['focus --workspace 8']
+  - bindings: ['alt+shift+8']
+    commands: ['move --workspace 8']
+  - bindings: ['alt+9']
+    commands: ['focus --workspace 9']
+  - bindings: ['alt+shift+9']
+    commands: ['move --workspace 9']
+  - bindings: ['alt+0']
+    commands: ['focus --workspace 10']
+  - bindings: ['alt+shift+0']
+    commands: ['move --workspace 10']
+  - bindings: ['alt+a']
+    commands: ['focus --workspace A']
+  - bindings: ['alt+shift+a']
+    commands: ['move --workspace A']
+  - bindings: ['alt+b']
+    commands: ['focus --workspace B']
+  - bindings: ['alt+shift+b']
+    commands: ['move --workspace B']
+  - bindings: ['alt+c']
+    commands: ['focus --workspace C']
+  - bindings: ['alt+shift+c']
+    commands: ['move --workspace C']
+  - bindings: ['alt+d']
+    commands: ['focus --workspace D']
+  - bindings: ['alt+shift+d']
+    commands: ['move --workspace D']
+  - bindings: ['alt+e']
+    commands: ['focus --workspace E']
+  - bindings: ['alt+shift+e']
+    commands: ['move --workspace E']
+  - bindings: ['alt+f']
+    commands: ['focus --workspace F']
+  - bindings: ['alt+shift+f']
+    commands: ['move --workspace F']
+  - bindings: ['alt+g']
+    commands: ['focus --workspace G']
+  - bindings: ['alt+shift+g']
+    commands: ['move --workspace G']
+  - bindings: ['alt+i']
+    commands: ['focus --workspace I']
+  - bindings: ['alt+shift+i']
+    commands: ['move --workspace I']
+  - bindings: ['alt+m']
+    commands: ['focus --workspace M']
+  - bindings: ['alt+shift+m']
+    commands: ['move --workspace M']
+  - bindings: ['alt+n']
+    commands: ['focus --workspace N']
+  - bindings: ['alt+shift+n']
+    commands: ['move --workspace N']
+  - bindings: ['alt+o']
+    commands: ['focus --workspace O']
+  - bindings: ['alt+shift+o']
+    commands: ['move --workspace O']
+  - bindings: ['alt+p']
+    commands: ['focus --workspace P']
+  - bindings: ['alt+shift+p']
+    commands: ['move --workspace P']
+  - bindings: ['alt+q']
+    commands: ['focus --workspace Q']
+  - bindings: ['alt+shift+q']
+    commands: ['move --workspace Q']
+  - bindings: ['alt+r']
+    commands: ['focus --workspace R']
+  - bindings: ['alt+shift+r']
+    commands: ['move --workspace R']
+  - bindings: ['alt+s']
+    commands: ['focus --workspace S']
+  - bindings: ['alt+shift+s']
+    commands: ['move --workspace S']
+  - bindings: ['alt+t']
+    commands: ['focus --workspace T']
+  - bindings: ['alt+shift+t']
+    commands: ['move --workspace T']
+  - bindings: ['alt+u']
+    commands: ['focus --workspace U']
+  - bindings: ['alt+shift+u']
+    commands: ['move --workspace U']
+  - bindings: ['alt+v']
+    commands: ['focus --workspace V']
+  - bindings: ['alt+shift+v']
+    commands: ['move --workspace V']
+  - bindings: ['alt+w']
+    commands: ['focus --workspace W']
+  - bindings: ['alt+shift+w']
+    commands: ['move --workspace W']
+  - bindings: ['alt+x']
+    commands: ['focus --workspace X']
+  - bindings: ['alt+shift+x']
+    commands: ['move --workspace X']
+  - bindings: ['alt+y']
+    commands: ['focus --workspace Y']
+  - bindings: ['alt+shift+y']
+    commands: ['move --workspace Y']
+  - bindings: ['alt+z']
+    commands: ['focus --workspace Z']
+  - bindings: ['alt+shift+z']
+    commands: ['move --workspace Z']

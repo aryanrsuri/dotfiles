@@ -208,3 +208,18 @@ its public half on Workhorse. The SSH config expects the private key at
 Use Tailscale's exit-node menu to select a Mullvad server if the tailnet has
 the Mullvad add-on. Workhorse is reachable over the tailnet with or without
 an exit node.
+
+### Tiling window manager
+
+Install GlazeWM with `scoop install extras/glazewm`. Copy both files from
+`windows/glazewm/` into `$HOME/.glzr/glazewm/`, then launch GlazeWM from Start.
+Enable **Run on system startup** from its tray menu if you want it at sign-in.
+
+The Windows config uses the same 32 workspace shortcuts and service-mode keys as
+`.aerospace.toml`. `Alt+Tab` switches to the recent workspace. The first five
+numbered workspaces prefer the left monitor and the next five prefer the second
+monitor when it is connected.
+
+`Alt+,` toggles a maximized tile. `Alt+-` and `Alt+=` resize by 50 pixels on each
+available axis. The service-mode direction keys use GlazeWM's directional move
+into neighboring splits.
